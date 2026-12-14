@@ -16,6 +16,20 @@ The firmware is the instrument. These skills are how an agent plays it.
 
 ## Install
 
+The easy way: open https://tnn1t1s.github.io/breakage-ai/, copy the line there into your agent, and it sets
+everything up and asks what you want to do.
+
+By hand, in Claude Code (2.1.275 or later), install the plugin:
+
+```
+/plugin install breakage --marketplace tnn1t1s/breakage-ai
+```
+
+Its skills are named `breakage:breakage-install`, `breakage:breakage-track` and so on. Run `/reload-plugins` (or
+start a new session) to load them.
+
+For Codex, or to copy the skills into a project instead:
+
 ```sh
 git clone https://github.com/tnn1t1s/breakage-ai
 cd breakage-ai

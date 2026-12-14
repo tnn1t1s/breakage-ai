@@ -3,7 +3,7 @@
 
     import sys; sys.path.insert(0, "~/.claude/skills/breakage-track/scripts")
     from compose import Track
-    t = Track("Title", "bukem", base="alexreece_gen2", bpm=172)
+    t = Track("Title", "liquid", base="demo_01_night_roller", bpm=172)
     t.set({"global.break_tight": 100})            # the whole track
     t.at(0, "intro", {"parts.bass.mute": True})   # changes build up from section to section
     t.fills(64, 128, every=8, var=9)              # bar 8 of each phrase: a roll, then back to the groove
@@ -36,7 +36,7 @@ class Track:
         self.t["sections"].append([bar, name, dict(ch)])
 
     def imports(self, *pairs):
-        """("dillinja_gen2", "bass.reese"): a whole sound slot from another preset (the base's own fields on top)"""
+        """("demo_02_sub_pressure", "bass.reese"): a whole sound slot from another preset (the base's own fields on top)"""
         self.t.setdefault("import", []).extend([list(x) for x in pairs])
 
     def pattern(self, start, stop, seq, default=None, name="pattern"):

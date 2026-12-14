@@ -1,0 +1,10 @@
+{
+  "name": "breakage",
+  "version": "0.1.0",
+  "description": "Skills that let a coding agent work an M-VAVE FM-1 running Breakage: install the firmware, build break banks, design presets, write, play and record tracks.",
+  "author": { "name": "tnn1t1s" },
+  "license": "MPL-2.0",
+  "homepage": "https://tnn1t1s.github.io/breakage-ai/",
+  "repository": "https://github.com/tnn1t1s/breakage-ai",
+  "keywords": ["breakage", "fm-1", "m-vave", "jungle", "drum-and-bass", "firmware"]
+}

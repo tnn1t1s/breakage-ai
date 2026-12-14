@@ -1,0 +1,72 @@
+Breakage agent skills: setup instructions for a coding agent.
+
+You will get the Breakage firmware's tools, install the Breakage skills,
+check what is plugged in, and then ask the user what to do next.
+
+Rules:
+- User space only. Never use sudo or change system settings.
+- Everything goes in ./breakage-studio under the current directory, except the
+  Claude Code plugin, which Claude Code keeps in its own settings.
+- Ask the user before you flash firmware, write to the FM-1's flash, download
+  third-party audio, or play anything out loud.
+- Never read, print or store passwords, tokens or keys.
+
+1. Get the firmware's tools (the skills call them):
+
+    mkdir -p breakage-studio && cd breakage-studio
+    git clone --recursive https://github.com/tnn1t1s/breakage
+
+   Work from ./breakage-studio/breakage from now on. If the folder is already
+   there, run `git pull` in it instead of cloning.
+
+   Then the skills. In Claude Code, install the plugin (version 2.1.292 or
+   later; `claude --version` says):
+
+    claude plugin install breakage --marketplace tnn1t1s/breakage-ai
+
+   Its skills load in a new session, or in this one once the user types
+   /reload-plugins: ask the user to do that now, and wait. In Codex, or if the
+   plugin can't be installed, copy the skills into the firmware folder instead:
+
+    git clone https://github.com/tnn1t1s/breakage-ai ../breakage-ai
+    ../breakage-ai/install.sh .
+
+2. Check for uv (`uv --version`). If it is missing, tell the user it is needed
+   and that https://docs.astral.sh/uv/ installs it in user space; do not
+   install it without a yes.
+
+3. Look for an FM-1 on USB:
+
+    uv run -q --with mido --with python-rtmidi python -c "import mido; print(mido.get_output_names())"
+
+   An FM-1 shows as a port with "FM-1" in its name. If one is there, ask it
+   which firmware it runs with:
+
+    uv run -q --with mido --with python-rtmidi python tools/breakage_ctl.py state
+
+   A reply means Breakage is installed; no reply means stock firmware.
+
+4. Tell the user in one or two sentences what you found (skills installed,
+   FM-1 there or not, Breakage on it or not). Then ask exactly:
+
+    What do you want to do next?
+
+   and offer three or four of these, picked for what you found:
+
+   - No FM-1 plugged in: "Plug in the FM-1 with a data cable and I'll look
+     again."
+   - FM-1 on stock firmware: "Install Breakage on the FM-1." (skill
+     breakage-install; the stock firmware can be put back.)
+   - Breakage running: "Load a bank of classic jungle breaks." (skill
+     breakage-breaks)
+   - Breakage running: "Build a bank from my own breaks" and a folder of
+     WAV, FLAC or MP3 loops. (breakage-breaks)
+   - Breakage running: "Make a dark rolling preset with a reese and dub stabs
+     and put it in slot 3." (breakage-presets)
+   - Breakage running: "Write a five-minute jungle track in 16-bar blocks and
+     play it." (breakage-track, dnb-arrangement)
+   - Breakage running: "The bass is burying the snare: fix the mix."
+     (breakage-mix)
+
+   Then wait for the answer, and read a skill's SKILL.md only when its task
+   comes up.

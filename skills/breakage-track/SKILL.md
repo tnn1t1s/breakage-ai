@@ -16,7 +16,7 @@ keep their taste and what they said about each record in notes you read before c
   `tempo-map/scripts/regrid_take.py` before using it in a DAW).
 - `scripts/compose.py` (this skill) builds the track JSON from phrase-level calls: `Track.set`, `Track.fills`,
   `Track.pattern(start, stop, seq, default)` with `V(n)` (a variation) and `P(n)` (a pattern/key) on any part.
-- `tools/brg1_persona.py` holds persona briefs (goldie, dillinja, alexreece, bukem, raykeith, photek): read the
+- `tools/brg1_persona.py` holds persona briefs (cavern, heavy, twostep, ragga, liquid, surgical): read the
   persona's entry before composing in their voice. Compose yourself; don't call its LLM path (it needs a key).
 - Base presets: `app/presets/*.json` (the unit runs the gen2 bank). A path is only settable if the base preset has
   it: a preset carries only the bass sound slot it edited. A user's own saved patch is often the best base.

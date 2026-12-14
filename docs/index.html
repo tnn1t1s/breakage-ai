@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breakage Agent</title>
+<meta name="description" content="Skills that let a coding agent work an M-VAVE FM-1 running Breakage, from installing the firmware to recording whole tracks.">
+<meta name="theme-color" content="#08090b">
+<style>
+@font-face { font-family: "Barlow SC"; src: url("fonts/BarlowSemiCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow SC"; src: url("fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow SC"; src: url("fonts/BarlowSemiCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #08090b; --fg: #f2f5f8; --dim: #aeb8c4; --line: #3a424c; --accent: #ff6a1a; --ink: #08090b; --term: #15181d;
+  --face: "Barlow SC", "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg);
+  font: 500 19px/1.5 var(--face); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+
+/* the top bar: the firmware site's own (tnn1t1s/breakage app/site/site.css, .wrap and .nav), copied exactly */
+.wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
+  padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.nav .mark { margin: 0; text-decoration: none; font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: .02em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6ee 38%, #6f7b88 52%, #e9eef4 66%, #9aa6b2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav ul { display: flex; align-items: center; gap: 6px 4px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.nav ul a { padding: 5px 12px; border-radius: 3px; }   /* every link the same box, so the orange can move without shifting them */
+.nav ul a:hover { color: var(--fg); }
+.nav ul a[aria-current="page"] { color: #08090b; background: var(--accent); }   /* the page you are on */
+@media (max-width: 900px) {
+  .nav .mark { font-size: 32px; }
+  .nav { padding-top: 10px; padding-bottom: 10px; }
+  .nav ul { gap: 4px 0; }
+  .nav ul a { font-size: 15px; }
+}
+
+main { flex: 1; }
+.hero { padding-block: 40px 64px; }
+.hero > * { max-width: 46rem; }
+h1 { margin: 0 0 18px; font-weight: 700; font-size: clamp(44px, 8vw, 72px); line-height: .95; letter-spacing: .01em; text-transform: uppercase; }
+.lede { margin: 0 0 14px; max-width: 36em; font-size: 21px; line-height: 1.45; }
+.lede + .lede { color: var(--dim); margin-bottom: 28px; }
+
+.term { display: flex; align-items: center; gap: 14px; background: var(--term); border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 10px 10px 18px; }
+.term code { flex: 1; min-width: 0; display: flex; gap: 10px; font: 500 16px/1.5 var(--mono); overflow-wrap: anywhere; }
+.term .p { color: var(--accent); user-select: none; -webkit-user-select: none; }
+#copy { flex: none; min-width: 6.5rem; min-height: 44px; padding: 0 16px; border: 0; border-radius: 3px; cursor: pointer;
+  background: var(--accent); color: var(--ink); font: 700 17px/1 var(--face); letter-spacing: .06em; text-transform: uppercase; }
+#copy:hover { background: #ff8a45; }
+.hint { margin: 12px 0 0; font-size: 17px; color: var(--dim); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+footer { border-top: 1px solid var(--line); }
+footer p { margin: 0; padding-block: 16px max(16px, env(safe-area-inset-bottom, 0px)); font-size: 15px; color: var(--dim); }
+
+@media (max-width: 520px) {
+  .term { flex-direction: column; align-items: stretch; padding: 14px; }
+  #copy { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav wrap" aria-label="Site">
+  <a class="mark" href="../breakage/">Breakage</a>
+  <ul>
+    <li><a href="../breakage/">Install</a></li>
+    <li><a href="../breakage/emu/">Play</a></li>
+    <li><a href="../breakage/manual/">Guide</a></li>
+    <li><a href="https://breakage-fm.tnn1t1s.workers.dev/">Radio</a></li>
+    <li><a href="./" aria-current="page">Agent</a></li>
+  </ul>
+</nav>
+<main><div class="wrap hero">
+  <h1 class="sr-only">Breakage Agent</h1>
+  <p class="lede">Skills that let a coding agent work an M-VAVE FM-1 running Breakage, from installing the firmware to writing and recording whole tracks.</p>
+  <p class="lede">Paste this into your coding agent. It sets up, looks for your FM-1 and asks what you want to do.</p>
+  <div class="term"><code><span class="p" aria-hidden="true">&gt;</span><span id="prompt">Set up Breakage: <span class="url"></span></span></code><button id="copy" type="button" aria-describedby="prompt">Copy</button></div>
+  <p class="hint">Works in Claude Code and Codex.</p>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div></main>
+<footer><div class="wrap"><p>MPL-2.0. Breakage is independent firmware, not made or endorsed by M-VAVE.</p></div></footer>
+<script>
+// the setup text the agent follows (docs/try.txt), at this page's own address
+const SETUP_URL = new URL("try.txt", location.href).href;
+document.querySelector(".url").textContent = SETUP_URL;
+const btn = document.getElementById("copy"), status = document.getElementById("status");
+const text = () => document.getElementById("prompt").textContent;
+let timer;
+btn.addEventListener("click", async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text()); ok = true; } catch {
+    const ta = Object.assign(document.createElement("textarea"), { value: text() });
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch {} ta.remove();
+  }
+  btn.textContent = ok ? "Copied" : "Select it";
+  status.textContent = ok ? "Copied to the clipboard" : "Copy didn't work: select the line and copy it";
+  clearTimeout(timer); timer = setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+});
+</script>
+</body>
+</html>
