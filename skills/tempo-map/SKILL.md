@@ -1,6 +1,6 @@
 ---
 name: tempo-map
-description: Tempo-map a piece of audio (find its BPM and bar grid, check every stem against it), separate it into stems, and cut its elements (vocal phrases, riffs, one-shots, loops) on the grid, optionally as rcy kits. Use when asked to tempo map, beat grid, find the BPM, lock a sample to bars, chop an acapella or a riff, or prepare remix parts from a track.
+description: Tempo-map a piece of audio (find its BPM and bar grid, check every stem against it), separate it into stems, and cut its elements (vocal phrases, riffs, one-shots, loops) on the grid. Use when asked to tempo map, beat grid, find the BPM, lock a sample to bars, chop an acapella or a riff, or prepare remix parts from a track.
 ---
 
 # Tempo map and cut a sample
@@ -34,14 +34,6 @@ The work the user would otherwise do in Logic (Smart Tempo, Flex, Strip Silence)
    - Loops go exactly bar line to bar line, with 2 to 4 ms fades.
    - One-shots start about 40 ms before the first word, with a 20 ms fade out.
    - Keep everything at the source rate, 24-bit, and an `index.json` of every cut's times.
-6. **rcy kits (optional):** rcy (github.com/abrilstudios/rcy) makes WAV slices, SFZ, EXS
-   (Logic) and MIDI from a manifest:
-   - Write `{rcy: 1, source, sample_rate, channels, bpm, measures, region, boundaries (frames), slices}` next to a
-     **16-bit** source WAV (it refuses 24-bit).
-   - Then run `node export/rcy-export --from-manifest M.rcy.json --out DIR --exs`.
-   - For a person to move the cuts by ear, `workflows/recut DIR/NAME.rcy.json NEWDIR` opens its window (run it in
-     the background; it exits 0 on Save). Its Electron runtime is installed (`tools/window-runtime`, `npm ci`); if
-     it is missing, install it without asking: it is part of using rcy, which the user asked for.
 
 ## Check a loop before placing it (loop_check.py)
 

@@ -1,0 +1,8 @@
+{
+  "name": "breakage-ai",
+  "description": "The Breakage agent skills for the M-VAVE FM-1.",
+  "owner": { "name": "tnn1t1s" },
+  "plugins": [
+    { "name": "breakage", "source": "./", "description": "Install Breakage, build break banks, design presets, write and record tracks on an FM-1." }
+  ]
+}
